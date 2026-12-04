@@ -291,6 +291,17 @@
   .seek:active{box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
   .seek.play{background:var(--orange)}
 
+  .skip-label{
+    font-family:"Archivo Black",sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:6px 8px;
+  }
+  .skip-label.back{background:var(--pink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .skip-label.fwd{background:var(--lime);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .skip-gap{flex:1;min-width:10px}
+
   /* ---------- FOOT ---------- */
   .foot-note{
     margin-top:56px;
@@ -368,11 +379,15 @@
                 src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p/video-720p.mp4"></video>
             </div>
             <div class="popup-foot">
-              <button class="seek" onclick="seekTo(1,0)">0:00</button>
-              <button class="seek" onclick="seekTo(1,600)">10:00</button>
-              <button class="seek" onclick="seekTo(1,3600)">1:00:00</button>
-              <button class="seek" onclick="seekTo(1,6600)">1:50:00</button>
-              <button class="seek play" onclick="toggle(1)">PLAY / PAUSE</button>
+              <span class="skip-label back">◀ MUNDUR</span>
+              <button class="seek" onclick="skipTo(1,-600)">-10:00</button>
+              <button class="seek" onclick="skipTo(1,-60)">-1:00</button>
+              <button class="seek" onclick="skipTo(1,-10)">-0:10</button>
+              <span class="skip-gap"></span>
+              <button class="seek" onclick="skipTo(1,10)">+0:10</button>
+              <button class="seek" onclick="skipTo(1,60)">+1:00</button>
+              <button class="seek" onclick="skipTo(1,600)">+10:00</button>
+              <span class="skip-label fwd">MAJU ▶</span>
             </div>
           </div>
         </div>
@@ -433,22 +448,18 @@
     statusEl.textContent = 'popup #0' + n + ' ditutup';
   };
 
-  window.seekTo = function(n, sec){
+  // lompat mundur/maju: d dalam detik (mis. -600 = mundur 10 menit)
+  window.skipTo = function(n, d){
     var vid = document.getElementById('vid' + n);
     if(!vid) return;
-    var go = function(){ try{ vid.currentTime = sec; vid.play().catch(function(){}); }catch(e){} };
-    if(vid.readyState >= 1){ go(); }
-    else{
-      vid.addEventListener('loadedmetadata', go, {once:true});
-      vid.setAttribute('preload','auto');
-    }
-    statusEl.textContent = 'seek #0' + n + ' -> ' + sec + 's';
-  };
-
-  window.toggle = function(n){
-    var vid = document.getElementById('vid' + n);
-    if(!vid) return;
-    if(vid.paused){ vid.play().catch(function(){}); } else { vid.pause(); }
+    var t = (vid.currentTime || 0) + d;
+    if(t < 0) t = 0;
+    if(vid.duration && isFinite(vid.duration) && t > vid.duration) t = vid.duration;
+    vid.currentTime = t;
+    var a = Math.abs(d);
+    var lbl = (d < 0 ? '-' : '+') + Math.floor(a/60) + ':' + String(a%60).padStart(2,'0');
+    var cur = Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+    statusEl.textContent = 'skip #' + n + ' ' + lbl + ' -> kini ' + cur;
   };
 
   // tampilkan durasi asli begitu metadata kebaca
