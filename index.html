@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIDEO VAULT — NEO BRUTALISM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#FFF8E7;
+    --yellow:#FFD500;
+    --orange:#FF4B00;
+    --pink:#FF7EB6;
+    --blue:#0057FF;
+    --lime:#B4FF39;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--ink) 2px, transparent 2px),
+      linear-gradient(90deg, var(--ink) 2px, transparent 2px);
+    background-size:28px 28px;
+    background-position:-2px -2px;
+    color:var(--ink);
+    font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    padding:26px 18px 80px;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{
+    background:var(--ink);
+    color:var(--paper);
+    border:4px solid var(--ink);
+    box-shadow:10px 10px 0 var(--orange);
+    padding:20px 22px;
+    margin-bottom:12px;
+    transform:rotate(-0.8deg);
+  }
+  .masthead h1{
+    font-family:"Archivo Black", system-ui, sans-serif;
+    font-size:clamp(24px,5vw,46px);
+    line-height:1.02;
+    letter-spacing:-1px;
+    text-transform:uppercase;
+  }
+  .masthead h1 span{color:var(--yellow)}
+  .masthead .sub{
+    margin-top:8px;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--lime);
+    font-weight:800;
+  }
+
+  /* ---------- COUNTER BAR ---------- */
+  .counterbar{
+    display:flex;gap:10px;flex-wrap:wrap;
+    margin:22px 0 34px;
+  }
+  .chip{
+    background:var(--paper);
+    border:4px solid var(--ink);
+    box-shadow:5px 5px 0 var(--ink);
+    padding:7px 13px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  .chip b{background:var(--lime);padding:1px 6px;border:2px solid var(--ink);margin-left:6px}
+
+  /* ---------- GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:34px 30px;
+    align-items:start;
+  }
+
+  .card{position:relative}
+
+  .numtag{
+    position:absolute;
+    top:-16px;left:-10px;
+    background:var(--ink);
+    color:var(--yellow);
+    border:4px solid var(--ink);
+    font-family:"Archivo Black",sans-serif;
+    font-size:19px;
+    padding:5px 12px;
+    z-index:6;
+    transform:rotate(-6deg);
+    box-shadow:4px 4px 0 var(--pink);
+  }
+
+  /* ---------- COVER BUTTON ---------- */
+  .cover{
+    display:block;
+    position:relative;
+    width:100%;
+    padding:0;
+    border:4px solid var(--ink);
+    background:var(--ink);
+    box-shadow:10px 10px 0 var(--ink);
+    cursor:pointer;
+    overflow:hidden;
+    transition:box-shadow .18s ease, transform .18s ease;
+    font-family:inherit;
+    text-align:left;
+  }
+  .cover:hover{
+    box-shadow:14px 14px 0 var(--orange);
+    transform:translate(-3px,-3px);
+  }
+  .cover:active{
+    box-shadow:3px 3px 0 var(--ink);
+    transform:translate(4px,4px);
+  }
+  .cover img{
+    display:block;width:100%;height:auto;
+    aspect-ratio:16/9;object-fit:cover;
+    filter:saturate(1.12) contrast(1.05);
+    transition:transform .4s ease, filter .3s ease;
+  }
+  .cover:hover img{transform:scale(1.035);filter:saturate(1.28) contrast(1.1)}
+
+  .cover-veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,.72) 100%);
+    pointer-events:none;
+  }
+
+  .play-badge{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%) rotate(-4deg);
+    width:78px;height:78px;
+    border-radius:50%;
+    background:var(--orange);
+    border:4px solid var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+    display:grid;place-items:center;
+    font-size:26px;
+    color:var(--ink);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .cover:hover .play-badge{
+    transform:translate(-50%,-50%) rotate(6deg) scale(1.1);
+    background:var(--yellow);
+  }
+
+  .cover-tag{
+    position:absolute;
+    bottom:12px;left:12px;
+    background:var(--lime);
+    border:3px solid var(--ink);
+    padding:5px 10px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    transform:rotate(-2deg);
+  }
+  .cover-ribbon{
+    position:absolute;
+    top:12px;right:12px;
+    background:var(--pink);
+    border:3px solid var(--ink);
+    padding:5px 10px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    transform:rotate(3deg);
+  }
+
+  /* ---------- META ---------- */
+  .meta{
+    margin-top:16px;
+    background:var(--yellow);
+    border:4px solid var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+    padding:12px 14px;
+    transform:rotate(-0.6deg);
+  }
+  .meta h2{
+    font-family:"Archivo Black",sans-serif;
+    font-size:clamp(15px,2.2vw,21px);
+    text-transform:uppercase;
+    letter-spacing:-.4px;
+    margin-bottom:7px;
+  }
+  .meta .specs{
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+    display:flex;gap:8px;flex-wrap:wrap;
+  }
+  .meta .specs i{
+    font-style:normal;
+    background:var(--ink);
+    color:var(--paper);
+    padding:2px 7px;
+  }
+
+  /* ---------- DROP-DOWN POPUP ---------- */
+  .popup-wrap{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1);
+  }
+  .popup-wrap.open{grid-template-rows:1fr}
+  .popup-inner{overflow:hidden;min-height:0}
+
+  .popup{
+    margin-top:20px;
+    background:var(--paper);
+    border:4px solid var(--ink);
+    box-shadow:12px 12px 0 var(--ink);
+    transform:translateY(-26px);
+    opacity:0;
+    transition:transform .45s cubic-bezier(.16,1,.3,1), opacity .3s ease;
+  }
+  .popup-wrap.open .popup{transform:translateY(0);opacity:1}
+
+  .popup-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--blue);
+    color:#fff;
+    border-bottom:4px solid var(--ink);
+    padding:10px 14px;
+  }
+  .popup-head .ttl{
+    font-family:"Archivo Black",sans-serif;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .closebtn{
+    background:var(--orange);
+    color:var(--ink);
+    border:3px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink);
+    font-family:inherit;
+    font-weight:800;
+    font-size:11px;
+    letter-spacing:1px;
+    padding:6px 11px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+  .closebtn:hover{background:var(--yellow)}
+  .closebtn:active{box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+
+  .video-box{
+    background:var(--ink);
+    padding:0;
+    border-bottom:4px solid var(--ink);
+  }
+  .video-box video{
+    display:block;width:100%;height:auto;
+    aspect-ratio:16/9;
+    background:var(--ink);
+  }
+
+  .popup-foot{
+    display:flex;gap:8px;flex-wrap:wrap;
+    padding:12px 14px;
+  }
+  .seek{
+    background:var(--paper);
+    border:3px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink);
+    font-family:inherit;
+    font-weight:800;
+    font-size:10px;
+    letter-spacing:1px;
+    padding:6px 10px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+  .seek:hover{background:var(--lime)}
+  .seek:active{box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+  .seek.play{background:var(--orange)}
+
+  /* ---------- FOOT ---------- */
+  .foot-note{
+    margin-top:56px;
+    background:var(--ink);
+    color:var(--paper);
+    border:4px solid var(--ink);
+    box-shadow:8px 8px 0 var(--pink);
+    padding:14px 16px;
+    font-size:11px;
+    letter-spacing:.7px;
+    line-height:1.8;
+  }
+  .foot-note a{color:var(--lime);text-decoration:none;border-bottom:2px dashed var(--lime)}
+  .foot-note code{background:var(--yellow);color:var(--ink);padding:1px 5px;border:2px solid var(--paper)}
+
+  #status{
+    margin-top:14px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    background:var(--lime);
+    border:3px solid var(--ink);
+    display:inline-block;
+    padding:6px 11px;
+    box-shadow:4px 4px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>VIDEO <span>VAULT</span></h1>
+    <div class="sub">// 1 RELEASE ASSET · EMBEDDED FROM GITHUB · NEO BRUTAL EDITION</div>
+  </header>
+
+  <div class="counterbar">
+    <div class="chip">assets<b>01</b></div>
+    <div class="chip">resolusi<b>720P</b></div>
+    <div class="chip">codec<b>H264+AAC</b></div>
+    <div class="chip">total<b>1.49 GB</b></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ================= CARD 1 ================= -->
+    <div class="card">
+      <div class="numtag">#01</div>
+
+      <button class="cover" id="cover1" onclick="openPopup(1)" aria-label="Putar video">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p/cover.jpg" alt="Cover video">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">01 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>VIDEO 720P</h2>
+        <div class="specs">
+          <i>720P</i><i>01:54:13</i><i>1.49 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop1">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — VIDEO 720P (720P)</span>
+              <button class="closebtn" onclick="closePopup(1)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid1" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p/video-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <button class="seek" onclick="seekTo(1,0)">0:00</button>
+              <button class="seek" onclick="seekTo(1,600)">10:00</button>
+              <button class="seek" onclick="seekTo(1,3600)">1:00:00</button>
+              <button class="seek" onclick="seekTo(1,6600)">1:50:00</button>
+              <button class="seek play" onclick="toggle(1)">PLAY / PAUSE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="status">siap — klik cover untuk membuka popup</div>
+
+  <div class="foot-note">
+    asset: <a href="https://github.com/sayagantenk61-dot/video-vault/releases/tag/video-720p">video-720p</a><br>
+    pipeline: pull <code>surrit-hls</code> · upload <code>relasset</code> · publish <code>ghvis</code> — semua rust
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var statusEl = document.getElementById('status');
+
+  window.openPopup = function(n){
+    var vid = document.getElementById('vid' + n);
+    var pop = document.getElementById('pop' + n);
+
+    // tutup popup lain biar cuma satu yang kebuka
+    [1].forEach(function(i){
+      if(i !== n){
+        var other = document.getElementById('pop' + i);
+        var ov = document.getElementById('vid' + i);
+        if(other.classList.contains('open')){
+          other.classList.remove('open');
+          if(ov){ ov.pause(); }
+        }
+      }
+    });
+
+    if(pop.classList.contains('open')){
+      closePopup(n);
+      return;
+    }
+
+    pop.classList.add('open');
+    if(vid.getAttribute('preload') !== 'auto'){ vid.setAttribute('preload','auto'); }
+    statusEl.textContent = 'memuat #0' + n + ' — popup terbuka';
+
+    setTimeout(function(){
+      try{ vid.play().catch(function(){}); }catch(e){}
+      pop.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 540);
+  };
+
+  window.closePopup = function(n){
+    var pop = document.getElementById('pop' + n);
+    var vid = document.getElementById('vid' + n);
+    pop.classList.remove('open');
+    if(vid){ vid.pause(); }
+    statusEl.textContent = 'popup #0' + n + ' ditutup';
+  };
+
+  window.seekTo = function(n, sec){
+    var vid = document.getElementById('vid' + n);
+    if(!vid) return;
+    var go = function(){ try{ vid.currentTime = sec; vid.play().catch(function(){}); }catch(e){} };
+    if(vid.readyState >= 1){ go(); }
+    else{
+      vid.addEventListener('loadedmetadata', go, {once:true});
+      vid.setAttribute('preload','auto');
+    }
+    statusEl.textContent = 'seek #0' + n + ' -> ' + sec + 's';
+  };
+
+  window.toggle = function(n){
+    var vid = document.getElementById('vid' + n);
+    if(!vid) return;
+    if(vid.paused){ vid.play().catch(function(){}); } else { vid.pause(); }
+  };
+
+  // tampilkan durasi asli begitu metadata kebaca
+  [1].forEach(function(n){
+    var v = document.getElementById('vid' + n);
+    if(!v) return;
+    v.addEventListener('loadedmetadata', function(){
+      var d = v.duration;
+      if(!isFinite(d)) return;
+      var h = Math.floor(d/3600), m = Math.floor((d%3600)/60), s = Math.floor(d%60);
+      statusEl.textContent = '#' + n + ' metadata ok — durasi ' + h + ':' +
+        String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    });
+  });
+
+  // ESC = tutup semua
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closePopup(1); }
+  });
+})();
+</script>
+</body>
+</html>
