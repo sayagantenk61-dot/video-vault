@@ -272,8 +272,11 @@
   }
 
   .popup-foot{
-    display:flex;gap:8px;flex-wrap:wrap;
+    display:flex;flex-direction:column;gap:10px;
     padding:12px 14px;
+  }
+  .skip-row{
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
   }
   .seek{
     background:var(--paper);
@@ -301,6 +304,7 @@
   .skip-label.back{background:var(--pink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
   .skip-label.fwd{background:var(--lime);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
   .skip-gap{flex:1;min-width:10px}
+  .popup-foot .seek{flex:1 1 auto;min-width:70px;text-align:center}
 
   /* ---------- FOOT ---------- */
   .foot-note{
@@ -379,15 +383,18 @@
                 src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p/video-720p.mp4"></video>
             </div>
             <div class="popup-foot">
-              <span class="skip-label back">◀ MUNDUR</span>
-              <button class="seek" onclick="skipTo(1,-600)">-10:00</button>
-              <button class="seek" onclick="skipTo(1,-60)">-1:00</button>
-              <button class="seek" onclick="skipTo(1,-10)">-0:10</button>
-              <span class="skip-gap"></span>
-              <button class="seek" onclick="skipTo(1,10)">+0:10</button>
-              <button class="seek" onclick="skipTo(1,60)">+1:00</button>
-              <button class="seek" onclick="skipTo(1,600)">+10:00</button>
-              <span class="skip-label fwd">MAJU ▶</span>
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(1,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(1,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(1,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(1,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(1,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(1,600)">+10:00</button>
+              </div>
             </div>
           </div>
         </div>
