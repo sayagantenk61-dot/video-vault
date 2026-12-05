@@ -305,6 +305,7 @@
   .skip-label.fwd{background:var(--lime);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
   .skip-gap{flex:1;min-width:10px}
   .popup-foot .seek{flex:1 1 auto;min-width:70px;text-align:center}
+  .partbtn.active{background:var(--orange)}
 
   /* ---------- FOOT ---------- */
   .foot-note{
@@ -344,10 +345,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>02</b></div>
+    <div class="chip">assets<b>03</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>3.15 GB</b></div>
+    <div class="chip">total<b>5.40 GB</b></div>
   </div>
 
   <div class="grid">
@@ -450,6 +451,60 @@
       </div>
     </div>
 
+    <!-- ================= CARD 3 ================= -->
+    <div class="card">
+      <div class="numtag">#03</div>
+
+      <button class="cover" id="cover3" onclick="openPopup(3)" aria-label="Putar video ketiga">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/royd-183-720p/cover-royd-183.jpg" alt="Cover video ketiga">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">03 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>ROYD-183</h2>
+        <div class="specs">
+          <i>720P</i><i>02:42:25</i><i>2.30 GB</i><i>H264+AAC</i><i>2 PART</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop3">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — ROYD-183 (720P)</span>
+              <button class="closebtn" onclick="closePopup(3)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid3" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/royd-183-720p/royd-183-720p-part1.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row part-row">
+                <span class="skip-label fwd">PART</span>
+                <button class="seek partbtn active" id="p3-1" onclick="setPart(3,1)">PART 1</button>
+                <button class="seek partbtn" id="p3-2" onclick="setPart(3,2)">PART 2</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(3,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(3,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(3,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(3,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(3,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(3,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -470,7 +525,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1,2].forEach(function(i){
+    [1,2,3].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -518,8 +573,29 @@
     statusEl.textContent = 'skip #' + n + ' ' + lbl + ' -> kini ' + cur;
   };
 
+  // video multi-part (ROYD-183): daftar src per part
+  var PARTS = {
+    3: [
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/royd-183-720p/royd-183-720p-part1.mp4',
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/royd-183-720p/royd-183-720p-part2.mp4'
+    ]
+  };
+  window.setPart = function(n, p){
+    var vid = document.getElementById('vid' + n);
+    if(!vid || !PARTS[n]) return;
+    vid.src = PARTS[n][p - 1];
+    vid.currentTime = 0;
+    vid.setAttribute('preload', 'auto');
+    try { vid.play().catch(function(){}); } catch(e) {}
+    for(var i = 1; i <= PARTS[n].length; i++){
+      var b = document.getElementById('p' + n + '-' + i);
+      if(b){ b.classList.toggle('active', i === p); }
+    }
+    statusEl.textContent = 'ROYD-183 — part ' + p + ' diputar';
+  };
+
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2].forEach(function(n){
+  [1,2,3].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
