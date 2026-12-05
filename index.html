@@ -340,14 +340,14 @@
 
   <header class="masthead">
     <h1>STREAMING VIDEO <span>ANU</span></h1>
-    <div class="sub">// 1 RELEASE ASSET · EMBEDDED FROM GITHUB · NEO BRUTAL EDITION</div>
+    <div class="sub">// 2 RELEASE ASSETS · EMBEDDED FROM GITHUB · NEO BRUTAL EDITION</div>
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>01</b></div>
+    <div class="chip">assets<b>02</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>1.49 GB</b></div>
+    <div class="chip">total<b>3.15 GB</b></div>
   </div>
 
   <div class="grid">
@@ -401,6 +401,55 @@
       </div>
     </div>
 
+    <!-- ================= CARD 2 ================= -->
+    <div class="card">
+      <div class="numtag">#02</div>
+
+      <button class="cover" id="cover2" onclick="openPopup(2)" aria-label="Putar video kedua">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p-2/cover2.jpg" alt="Cover video kedua">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">02 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>VIDEO 720P #02</h2>
+        <div class="specs">
+          <i>720P</i><i>02:22:42</i><i>1.66 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop2">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — VIDEO 720P #02 (720P)</span>
+              <button class="closebtn" onclick="closePopup(2)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid2" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p-2/video2-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(2,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(2,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(2,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(2,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(2,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(2,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -421,7 +470,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1].forEach(function(i){
+    [1,2].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -470,7 +519,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1].forEach(function(n){
+  [1,2].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
