@@ -345,10 +345,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>03</b></div>
+    <div class="chip">assets<b>04</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>5.40 GB</b></div>
+    <div class="chip">total<b>7.32 GB</b></div>
   </div>
 
   <div class="grid">
@@ -505,14 +505,58 @@
       </div>
     </div>
 
+    <!-- ================= CARD 4 ================= -->
+    <div class="card">
+      <div class="numtag">#04</div>
+
+      <button class="cover" id="cover4" onclick="openPopup(4)" aria-label="Putar video keempat">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p-4/cover4.jpg" alt="Cover video keempat">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">04 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>VIDEO 720P #04</h2>
+        <div class="specs">
+          <i>720P</i><i>02:14:00</i><i>1.93 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop4">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — VIDEO 720P #04 (720P)</span>
+              <button class="closebtn" onclick="closePopup(4)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid4" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p-4/video4-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(4,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(4,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(4,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(4,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(4,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(4,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
-
-  <div class="foot-note">
-    asset: <a href="https://github.com/sayagantenk61-dot/video-vault/releases/tag/video-720p">video-720p</a><br>
-    pipeline: pull <code>surrit-hls</code> · upload <code>relasset</code> · publish <code>ghvis</code> — semua rust
-  </div>
 
 </div>
 
@@ -525,7 +569,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1,2,3].forEach(function(i){
+    [1,2,3,4].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -595,7 +639,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3].forEach(function(n){
+  [1,2,3,4].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
