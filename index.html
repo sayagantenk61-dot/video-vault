@@ -368,10 +368,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>08</b></div>
+    <div class="chip">assets<b>09</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>17.94 GB</b></div>
+    <div class="chip">total<b>21.05 GB</b></div>
   </div>
 
   <div class="grid">
@@ -788,6 +788,60 @@
       </div>
     </div>
 
+    <!-- ================= CARD 9 ================= -->
+    <div class="card">
+      <div class="numtag">#09</div>
+
+      <button class="cover" id="cover9" onclick="openPopup(9)" aria-label="Putar video kesembilan">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdta-783-720p/cover-nhdta-783.jpg" alt="Cover video kesembilan">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">09 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>NHDTA-783</h2>
+        <div class="specs">
+          <i>720P</i><i>03:49:32</i><i>3.11 GB</i><i>H264+AAC</i><i>2 PART</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop9">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — NHDTA-783 (720P)</span>
+              <button class="closebtn" onclick="closePopup(9)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid9" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdta-783-720p/nhdta-783-720p-part1.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row part-row">
+                <span class="skip-label fwd">PART</span>
+                <button class="seek partbtn active" id="p9-1" onclick="setPart(9,1)">PART 1</button>
+                <button class="seek partbtn" id="p9-2" onclick="setPart(9,2)">PART 2</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(9,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(9,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(9,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(9,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(9,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(9,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -803,7 +857,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1,2,3,4,5,6,7,8].forEach(function(i){
+    [1,2,3,4,5,6,7,8,9].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -868,6 +922,10 @@
     8: [
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-229-720p/huntc-229-720p-part1.mp4',
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-229-720p/huntc-229-720p-part2.mp4'
+    ],
+    9: [
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdta-783-720p/nhdta-783-720p-part1.mp4',
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdta-783-720p/nhdta-783-720p-part2.mp4'
     ]
   };
   window.setPart = function(n, p){
@@ -885,7 +943,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
