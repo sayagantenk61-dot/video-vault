@@ -368,10 +368,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>06</b></div>
+    <div class="chip">assets<b>07</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>12.71 GB</b></div>
+    <div class="chip">total<b>14.35 GB</b></div>
   </div>
 
   <div class="grid">
@@ -685,6 +685,55 @@
       </div>
     </div>
 
+    <!-- ================= CARD 7 ================= -->
+    <div class="card">
+      <div class="numtag">#07</div>
+
+      <button class="cover" id="cover7" onclick="openPopup(7)" aria-label="Putar video ketujuh">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/miaa-408-720p/cover-miaa-408.jpg" alt="Cover video ketujuh">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">07 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>MIAA-408</h2>
+        <div class="specs">
+          <i>720P</i><i>01:58:36</i><i>1.64 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop7">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — MIAA-408 (720P)</span>
+              <button class="closebtn" onclick="closePopup(7)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid7" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/miaa-408-720p/miaa-408-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(7,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(7,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(7,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(7,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(7,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(7,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -700,7 +749,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1,2,3,4,5,6].forEach(function(i){
+    [1,2,3,4,5,6,7].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -778,7 +827,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6].forEach(function(n){
+  [1,2,3,4,5,6,7].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
@@ -863,7 +912,12 @@
     };
   }
 
-  var IDS = [1,2,3,4,5,6];
+  var IDS = [];
+  Array.prototype.forEach.call(document.querySelectorAll('video[id^="vid"]'), function(v){
+    var m = /^vid(\d+)$/.exec(v.id);
+    if(m) IDS.push(parseInt(m[1], 10));
+  });
+  IDS.sort(function(a,b){ return a - b; });
   var lastSave = 0;
   IDS.forEach(function(n){
     var v = document.getElementById('vid' + n); if(!v) return;
