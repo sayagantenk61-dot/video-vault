@@ -368,10 +368,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>14</b></div>
+    <div class="chip">assets<b>16</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>34.57 GB</b></div>
+    <div class="chip">total<b>38.56 GB</b></div>
   </div>
 
   <div class="grid">
@@ -1112,6 +1112,109 @@
       </div>
     </div>
 
+    <!-- ================= CARD 15 ================= -->
+    <div class="card">
+      <div class="numtag">#15</div>
+
+      <button class="cover" id="cover15" onclick="openPopup(15)" aria-label="Putar video kelimabelas">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-366-720p/ngod-366-cover.jpg" alt="Cover video kelimabelas">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">15 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>NGOD-366</h2>
+        <div class="specs">
+          <i>720P</i><i>02:01:25</i><i>1.82 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop15">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — NGOD-366 (720P)</span>
+              <button class="closebtn" onclick="closePopup(15)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid15" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-366-720p/ngod-366-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(15,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(15,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(15,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(15,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(15,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(15,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CARD 16 ================= -->
+    <div class="card">
+      <div class="numtag">#16</div>
+
+      <button class="cover" id="cover16" onclick="openPopup(16)" aria-label="Putar video keenambelas">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-cover.jpg" alt="Cover video keenambelas">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">16 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>NGOD-367</h2>
+        <div class="specs">
+          <i>720P</i><i>02:15:16</i><i>2.18 GB</i><i>H264+AAC</i><i>2 PART</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop16">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — NGOD-367 (720P)</span>
+              <button class="closebtn" onclick="closePopup(16)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid16" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-720p-part1.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row part-row">
+                <span class="skip-label fwd">PART</span>
+                <button class="seek partbtn active" id="p16-1" onclick="setPart(16,1)">PART 1</button>
+                <button class="seek partbtn" id="p16-2" onclick="setPart(16,2)">PART 2</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(16,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(16,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(16,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(16,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(16,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(16,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -1127,7 +1230,7 @@
     var pop = document.getElementById('pop' + n);
 
     // tutup popup lain biar cuma satu yang kebuka
-    [1,2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(i){
+    [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].forEach(function(i){
       if(i !== n){
         var other = document.getElementById('pop' + i);
         var ov = document.getElementById('vid' + i);
@@ -1216,6 +1319,10 @@
     14: [
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-286-720p/huntc-286-720p-part1.mp4',
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-286-720p/huntc-286-720p-part2.mp4'
+    ],
+    16: [
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-720p-part1.mp4',
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-720p-part2.mp4'
     ]
   };
   window.setPart = function(n, p){
@@ -1233,7 +1340,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
