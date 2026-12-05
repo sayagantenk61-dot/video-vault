@@ -334,6 +334,29 @@
     padding:6px 11px;
     box-shadow:4px 4px 0 var(--ink);
   }
+
+/* ==== vault: resume-watch (disuntik htmlfeat) ==== */
+.video-box{position:relative}
+.resume-toast{
+  position:absolute;left:12px;right:12px;top:12px;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--yellow);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+  padding:10px 12px;transform:translateY(-150%);opacity:0;
+  transition:transform .35s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+}
+.resume-toast.show{transform:translateY(0);opacity:1}
+.resume-toast .rt-msg{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.resume-toast .rt-msg b{background:var(--ink);color:var(--paper);padding:1px 6px;margin-left:4px}
+.resume-toast .rt-btns{display:flex;gap:8px;flex-wrap:wrap}
+.resume-toast button{
+  font-family:inherit;font-weight:800;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px;cursor:pointer;
+  background:var(--paper);
+}
+.resume-toast .rt-yes{background:var(--lime)}
+.resume-toast .rt-no{background:var(--pink)}
+.resume-toast button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
 </style>
 </head>
 <body>
@@ -773,5 +796,98 @@
   });
 })();
 </script>
+<!-- vault: resume-watch (disuntik htmlfeat) -->
+
+<script>
+(function(){
+  function fmt(t){
+    t = Math.floor(t || 0);
+    var h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = Math.floor(t%60);
+    return (h ? h + ':' : '') + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  // kunci per file video (otomatis beda antar part)
+  function slug(v){
+    var f = (v.currentSrc || v.src || '').split('?')[0];
+    return f.split('/').pop() || 'video';
+  }
+  function key(n, v){ return 'vault_resume_' + n + '_' + slug(v); }
+  function save(n, v){
+    try{
+      if(v && isFinite(v.duration) && v.duration > 0){
+        localStorage.setItem(key(n, v), String(Math.floor(v.currentTime)));
+      }
+    }catch(e){}
+  }
+  function load(n, v){
+    try{
+      var x = parseFloat(localStorage.getItem(key(n, v)));
+      return isFinite(x) ? x : 0;
+    }catch(e){ return 0; }
+  }
+  function clearPos(n, v){ try{ localStorage.removeItem(key(n, v)); }catch(e){} }
+
+  function toastFor(v){
+    var box = v.closest('.video-box'); if(!box) return null;
+    var t = box.querySelector('.resume-toast'); if(t) return t;
+    t = document.createElement('div');
+    t.className = 'resume-toast';
+    t.innerHTML =
+      '<div class="rt-msg">⏵ LANJUTKAN NONTON DI MENIT <b></b></div>' +
+      '<div class="rt-btns">' +
+      '<button type="button" class="rt-yes">▶ LANJUTKAN</button>' +
+      '<button type="button" class="rt-no">↺ MULAI DARI AWAL</button>' +
+      '</div>';
+    box.appendChild(t);
+    return t;
+  }
+
+  function showResume(n, v){
+    var t = load(n, v);
+    if(t < 5) return;                       // terlalu awal, tak perlu diingatkan
+    var dur = v.duration || 0;
+    if(dur && t >= dur - 3){ clearPos(n, v); return; }  // sudah selesai
+    var toast = toastFor(v); if(!toast) return;
+    toast.querySelector('b').textContent = fmt(t);
+    toast.classList.add('show');
+    toast.querySelector('.rt-yes').onclick = function(){
+      v.currentTime = t;
+      toast.classList.remove('show');
+      clearPos(n, v);
+      try{ v.play().catch(function(){}); }catch(e){}
+    };
+    toast.querySelector('.rt-no').onclick = function(){
+      clearPos(n, v);
+      v.currentTime = 0;
+      toast.classList.remove('show');
+      try{ v.play().catch(function(){}); }catch(e){}
+    };
+  }
+
+  var IDS = [1,2,3,4,5,6];
+  var lastSave = 0;
+  IDS.forEach(function(n){
+    var v = document.getElementById('vid' + n); if(!v) return;
+    v.addEventListener('loadedmetadata', function(){ showResume(n, v); });
+    v.addEventListener('timeupdate', function(){
+      var now = Date.now();
+      if(now - lastSave > 2000){ lastSave = now; save(n, v); }
+    });
+    v.addEventListener('pause', function(){ save(n, v); });
+    v.addEventListener('ended', function(){ clearPos(n, v); });
+    v.addEventListener('seeked', function(){ save(n, v); });
+  });
+  function saveAll(){
+    IDS.forEach(function(n){
+      var v = document.getElementById('vid' + n);
+      if(v) save(n, v);
+    });
+  }
+  window.addEventListener('pagehide', saveAll);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden') saveAll();
+  });
+})();
+</script>
+
 </body>
 </html>
