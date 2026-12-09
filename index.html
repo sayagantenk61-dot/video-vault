@@ -368,10 +368,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>17</b></div>
+    <div class="chip">assets<b>18</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>38.92 GB</b></div>
+    <div class="chip">total<b>41.49 GB</b></div>
   </div>
 
   <div class="grid">
@@ -1264,6 +1264,60 @@
       </div>
     </div>
 
+
+    <!-- ================= CARD 18 ================= -->
+    <div class="card">
+      <div class="numtag">#18</div>
+
+      <button class="cover" id="cover18" onclick="openPopup(18)" aria-label="Putar video kedelapan belas">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/cover-jufe-626.jpg" alt="Cover video kedelapan belas">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">18 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>JUFE-626</h2>
+        <div class="specs">
+          <i>720P</i><i>02:32:49</i><i>2.57 GB</i><i>H264+AAC</i><i>2 PART</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop18">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — JUFE-626 (720P)</span>
+              <button class="closebtn" onclick="closePopup(18)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid18" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/jufe-626-720p-part1.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row part-row">
+                <span class="skip-label fwd">PART</span>
+                <button class="seek partbtn active" id="p18-1" onclick="setPart(18,1)">PART 1</button>
+                <button class="seek partbtn" id="p18-2" onclick="setPart(18,2)">PART 2</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(18,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(18,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(18,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(18,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(18,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(18,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -1372,6 +1426,10 @@
     16: [
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-720p-part1.mp4',
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-720p-part2.mp4'
+    ],
+    18: [
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/jufe-626-720p-part1.mp4',
+      'https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/jufe-626-720p-part2.mp4'
     ]
   };
   window.setPart = function(n, p){
@@ -1389,7 +1447,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
