@@ -408,23 +408,23 @@
 
   <header class="masthead">
     <h1>STREAMING VIDEO <span>ANU</span></h1>
-    <div class="sub">// 17 JAV · 1 NON-JAV · 18 ASSETS · EMBEDDED FROM GITHUB</div>
+    <div class="sub">// 17 JAV · 2 NON-JAV · 19 ASSETS · EMBEDDED FROM GITHUB</div>
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>18</b></div>
+    <div class="chip">assets<b>19</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>41.49 GB</b></div>
+    <div class="chip">total<b>42.07 GB</b></div>
     <div class="chip chip-jav">jav<b>17</b></div>
-    <div class="chip chip-nonjav">non-jav<b>1</b></div>
+    <div class="chip chip-nonjav">non-jav<b>2</b></div>
   </div>
 
   <div class="filterbar" id="filterbar">
     <span class="flabel">FILTER</span>
-    <button type="button" class="fbtn active" data-filter="all" onclick="filterCat('all')">SEMUA<b>18</b></button>
+    <button type="button" class="fbtn active" data-filter="all" onclick="filterCat('all')">SEMUA<b>19</b></button>
     <button type="button" class="fbtn" data-filter="jav" onclick="filterCat('jav')">JAV<b>17</b></button>
-    <button type="button" class="fbtn" data-filter="nonjav" onclick="filterCat('nonjav')">NON-JAV<b>1</b></button>
+    <button type="button" class="fbtn" data-filter="nonjav" onclick="filterCat('nonjav')">NON-JAV<b>2</b></button>
   </div>
 
   <div class="grid">
@@ -1389,6 +1389,59 @@
         </div>
       </div>
     </div>
+<!-- ================= CARD 19 ================= -->
+    <div class="card" data-cat="nonjav" data-src="siska.tv">
+      <div class="numtag">#19</div>
+
+      <button class="cover" id="cover19" onclick="openPopup(19)" aria-label="Putar video kesembilan belas">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/gigi-sweets-bigtitcreampie-480p/cover-gigi-sweets-bigtitcreampie.jpg" alt="Cover video kesembilan belas">
+        <span class="cover-veil"></span>
+        <span class="catbadge nonjav" title="sumber: siska.tv">NON-JAV</span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">19 / 480P</span>
+      </button>
+
+      <div class="meta">
+        <h2>GIGI SWEETS BIGTITCREAMPIE</h2>
+        <div class="specs">
+          <i class="cat">NON-JAV</i><i>480P</i><i>00:42:18</i><i>0.58 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop19">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — GIGI SWEETS BIGTITCREAMPIE (480P)</span>
+              <button class="closebtn" onclick="closePopup(19)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid19" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/gigi-sweets-bigtitcreampie-480p/gigi-sweets-bigtitcreampie_480p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(19,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(19,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(19,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(19,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(19,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(19,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -1585,7 +1638,7 @@
   // ====================================================
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
