@@ -368,10 +368,10 @@
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>16</b></div>
+    <div class="chip">assets<b>17</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>38.56 GB</b></div>
+    <div class="chip">total<b>38.92 GB</b></div>
   </div>
 
   <div class="grid">
@@ -1215,6 +1215,55 @@
       </div>
     </div>
 
+    <!-- ================= CARD 17 ================= -->
+    <div class="card">
+      <div class="numtag">#17</div>
+
+      <button class="cover" id="cover17" onclick="openPopup(17)" aria-label="Putar video ketujuh belas">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/reina-ohara-madam-moris-720p/cover-reina-ohara-madam-moris.jpg" alt="Cover video ketujuh belas">
+        <span class="cover-veil"></span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">17 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>REINA OHARA MADAM MORIS</h2>
+        <div class="specs">
+          <i>720P</i><i>00:44:28</i><i>0.36 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop17">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — REINA OHARA MADAM MORIS (720P)</span>
+              <button class="closebtn" onclick="closePopup(17)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid17" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/reina-ohara-madam-moris-720p/reina-ohara-madam-moris-720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(17,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(17,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(17,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(17,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(17,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(17,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -1340,7 +1389,7 @@
   };
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
