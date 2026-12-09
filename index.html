@@ -361,6 +361,46 @@
 .resume-toast .rt-no{background:var(--pink)}
 .resume-toast button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
+  /* ---------- KATEGORI: JAV vs NON-JAV ---------- */
+  .catbadge{
+    position:absolute;top:12px;left:12px;z-index:5;
+    font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+    padding:5px 9px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  }
+  .catbadge.jav{background:var(--orange);color:var(--paper)}
+  .catbadge.nonjav{background:var(--blue);color:var(--paper)}
+  .chip.chip-jav b{background:var(--orange);color:var(--paper)}
+  .chip.chip-nonjav b{background:var(--blue);color:var(--paper)}
+
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-16px 0 32px}
+  .filterbar .flabel{
+    font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+    background:var(--yellow);border:4px solid var(--ink);padding:7px 11px;box-shadow:5px 5px 0 var(--ink);
+  }
+  .fbtn{
+    font-family:inherit;font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;
+    background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+    padding:8px 14px;cursor:pointer;
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease;
+  }
+  .fbtn b{background:var(--ink);color:var(--paper);padding:1px 6px;margin-left:6px}
+  .fbtn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--orange)}
+  .fbtn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+  .fbtn.active{background:var(--ink);color:var(--paper)}
+  .fbtn.active b{background:var(--yellow);color:var(--ink)}
+  .fbtn[data-filter="jav"].active{background:var(--orange);color:var(--paper)}
+  .fbtn[data-filter="nonjav"].active{background:var(--blue);color:var(--paper)}
+  .fbtn[data-filter="jav"].active b,
+  .fbtn[data-filter="nonjav"].active b{background:var(--paper);color:var(--ink)}
+
+  .card[hidden]{display:none!important}
+  /* NON-JAV: accent biru biar langsung kebedain tanpa baca label */
+  .card[data-cat="nonjav"] .cover{box-shadow:10px 10px 0 var(--blue)}
+  .card[data-cat="nonjav"] .cover:hover{box-shadow:14px 14px 0 var(--blue)}
+  .card[data-cat="nonjav"] .numtag{box-shadow:4px 4px 0 var(--blue)}
+  .meta .specs i.cat{background:var(--orange);color:var(--paper);letter-spacing:1.2px}
+  .card[data-cat="nonjav"] .meta .specs i.cat{background:var(--blue)}
+
 </style>
 </head>
 <body>
@@ -368,7 +408,7 @@
 
   <header class="masthead">
     <h1>STREAMING VIDEO <span>ANU</span></h1>
-    <div class="sub">// 2 RELEASE ASSETS · EMBEDDED FROM GITHUB · NEO BRUTAL EDITION</div>
+    <div class="sub">// 17 JAV · 1 NON-JAV · 18 ASSETS · EMBEDDED FROM GITHUB</div>
   </header>
 
   <div class="counterbar">
@@ -376,17 +416,27 @@
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
     <div class="chip">total<b>41.49 GB</b></div>
+    <div class="chip chip-jav">jav<b>17</b></div>
+    <div class="chip chip-nonjav">non-jav<b>1</b></div>
+  </div>
+
+  <div class="filterbar" id="filterbar">
+    <span class="flabel">FILTER</span>
+    <button type="button" class="fbtn active" data-filter="all" onclick="filterCat('all')">SEMUA<b>18</b></button>
+    <button type="button" class="fbtn" data-filter="jav" onclick="filterCat('jav')">JAV<b>17</b></button>
+    <button type="button" class="fbtn" data-filter="nonjav" onclick="filterCat('nonjav')">NON-JAV<b>1</b></button>
   </div>
 
   <div class="grid">
 
     <!-- ================= CARD 1 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#01</div>
 
       <button class="cover" id="cover1" onclick="openPopup(1)" aria-label="Putar video">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/video-720p/cover.jpg" alt="Cover video">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">01 / 720P</span>
@@ -395,7 +445,7 @@
       <div class="meta">
         <h2>YMDD-395 720P</h2>
         <div class="specs">
-          <i>720P</i><i>01:54:13</i><i>1.49 GB</i><i>H264+AAC</i>
+          <i class="cat">JAV</i><i>720P</i><i>01:54:13</i><i>1.49 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -430,12 +480,13 @@
     </div>
 
     <!-- ================= CARD 2 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#02</div>
 
       <button class="cover" id="cover2" onclick="openPopup(2)" aria-label="Putar video kedua">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/atom-366-720p/cover-atom-366.jpg" alt="Cover video kedua">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">02 / 720P</span>
@@ -444,7 +495,7 @@
       <div class="meta">
         <h2>ATOM-366</h2>
         <div class="specs">
-          <i>720P</i><i>02:22:42</i><i>1.66 GB</i><i>H264+AAC</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:22:42</i><i>1.66 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -479,12 +530,13 @@
     </div>
 
     <!-- ================= CARD 3 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#03</div>
 
       <button class="cover" id="cover3" onclick="openPopup(3)" aria-label="Putar video ketiga">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/royd-183-720p/cover-royd-183.jpg" alt="Cover video ketiga">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">03 / 720P</span>
@@ -493,7 +545,7 @@
       <div class="meta">
         <h2>ROYD-183</h2>
         <div class="specs">
-          <i>720P</i><i>02:42:25</i><i>2.30 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:42:25</i><i>2.30 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -533,12 +585,13 @@
     </div>
 
     <!-- ================= CARD 4 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#04</div>
 
       <button class="cover" id="cover4" onclick="openPopup(4)" aria-label="Putar video keempat">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/tpin-082-720p/cover-tpin-082.jpg" alt="Cover video keempat">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">04 / 720P</span>
@@ -547,7 +600,7 @@
       <div class="meta">
         <h2>TPIN-082</h2>
         <div class="specs">
-          <i>720P</i><i>02:14:00</i><i>1.93 GB</i><i>H264+AAC</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:14:00</i><i>1.93 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -582,12 +635,13 @@
     </div>
 
     <!-- ================= CARD 5 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#05</div>
 
       <button class="cover" id="cover5" onclick="openPopup(5)" aria-label="Putar video kelima">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdtc-142-720p/cover-nhdtc-142.jpg" alt="Cover video kelima">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">05 / 720P</span>
@@ -596,7 +650,7 @@
       <div class="meta">
         <h2>NHDTC-142</h2>
         <div class="specs">
-          <i>720P</i><i>03:00:17</i><i>2.59 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:00:17</i><i>2.59 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -636,12 +690,13 @@
     </div>
 
     <!-- ================= CARD 6 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#06</div>
 
       <button class="cover" id="cover6" onclick="openPopup(6)" aria-label="Putar video keenam">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/docp-264-720p/cover-docp-264.jpg" alt="Cover video keenam">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">06 / 720P</span>
@@ -650,7 +705,7 @@
       <div class="meta">
         <h2>DOCP-264</h2>
         <div class="specs">
-          <i>720P</i><i>03:33:25</i><i>2.80 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:33:25</i><i>2.80 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -690,12 +745,13 @@
     </div>
 
     <!-- ================= CARD 7 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#07</div>
 
       <button class="cover" id="cover7" onclick="openPopup(7)" aria-label="Putar video ketujuh">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/miaa-408-720p/cover-miaa-408.jpg" alt="Cover video ketujuh">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">07 / 720P</span>
@@ -704,7 +760,7 @@
       <div class="meta">
         <h2>MIAA-408</h2>
         <div class="specs">
-          <i>720P</i><i>01:58:36</i><i>1.64 GB</i><i>H264+AAC</i>
+          <i class="cat">JAV</i><i>720P</i><i>01:58:36</i><i>1.64 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -739,12 +795,13 @@
     </div>
 
     <!-- ================= CARD 8 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#08</div>
 
       <button class="cover" id="cover8" onclick="openPopup(8)" aria-label="Putar video kedelapan">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-229-720p/cover-huntc-229.jpg" alt="Cover video kedelapan">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">08 / 720P</span>
@@ -753,7 +810,7 @@
       <div class="meta">
         <h2>HUNTC-229</h2>
         <div class="specs">
-          <i>720P</i><i>03:58:52</i><i>3.59 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:58:52</i><i>3.59 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -793,12 +850,13 @@
     </div>
 
     <!-- ================= CARD 9 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#09</div>
 
       <button class="cover" id="cover9" onclick="openPopup(9)" aria-label="Putar video kesembilan">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdta-783-720p/cover-nhdta-783.jpg" alt="Cover video kesembilan">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">09 / 720P</span>
@@ -807,7 +865,7 @@
       <div class="meta">
         <h2>NHDTA-783</h2>
         <div class="specs">
-          <i>720P</i><i>03:49:32</i><i>3.11 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:49:32</i><i>3.11 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -847,12 +905,13 @@
     </div>
 
     <!-- ================= CARD 10 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#10</div>
 
       <button class="cover" id="cover10" onclick="openPopup(10)" aria-label="Putar video kesepuluh">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/nhdtc-136-720p/nhdtc-136-cover.jpg" alt="Cover video kesepuluh">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">10 / 720P</span>
@@ -861,7 +920,7 @@
       <div class="meta">
         <h2>NHDTC-136</h2>
         <div class="specs">
-          <i>720P</i><i>02:54:28</i><i>2.76 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:54:28</i><i>2.76 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -901,12 +960,13 @@
     </div>
 
     <!-- ================= CARD 11 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#11</div>
 
       <button class="cover" id="cover11" onclick="openPopup(11)" aria-label="Putar video kesebelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-426-720p/huntc-426-cover.jpg" alt="Cover video kesebelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">11 / 720P</span>
@@ -915,7 +975,7 @@
       <div class="meta">
         <h2>HUNTC-426</h2>
         <div class="specs">
-          <i>720P</i><i>03:31:26</i><i>2.51 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:31:26</i><i>2.51 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -955,12 +1015,13 @@
     </div>
 
     <!-- ================= CARD 12 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#12</div>
 
       <button class="cover" id="cover12" onclick="openPopup(12)" aria-label="Putar video keduabelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-217-720p/huntc-217-cover.jpg" alt="Cover video keduabelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">12 / 720P</span>
@@ -969,7 +1030,7 @@
       <div class="meta">
         <h2>HUNTC-217</h2>
         <div class="specs">
-          <i>720P</i><i>03:14:15</i><i>2.55 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:14:15</i><i>2.55 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -1009,12 +1070,13 @@
     </div>
 
     <!-- ================= CARD 13 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#13</div>
 
       <button class="cover" id="cover13" onclick="openPopup(13)" aria-label="Putar video ketigabelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-018-720p/huntc-018-cover.jpg" alt="Cover video ketigabelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">13 / 720P</span>
@@ -1023,7 +1085,7 @@
       <div class="meta">
         <h2>HUNTC-018</h2>
         <div class="specs">
-          <i>720P</i><i>03:31:45</i><i>2.67 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:31:45</i><i>2.67 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -1063,12 +1125,13 @@
     </div>
 
     <!-- ================= CARD 14 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#14</div>
 
       <button class="cover" id="cover14" onclick="openPopup(14)" aria-label="Putar video keempatbelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/huntc-286-720p/huntc-286-cover.jpg" alt="Cover video keempatbelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">14 / 720P</span>
@@ -1077,7 +1140,7 @@
       <div class="meta">
         <h2>HUNTC-286</h2>
         <div class="specs">
-          <i>720P</i><i>03:29:07</i><i>3.03 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>03:29:07</i><i>3.03 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -1117,12 +1180,13 @@
     </div>
 
     <!-- ================= CARD 15 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#15</div>
 
       <button class="cover" id="cover15" onclick="openPopup(15)" aria-label="Putar video kelimabelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-366-720p/ngod-366-cover.jpg" alt="Cover video kelimabelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">15 / 720P</span>
@@ -1131,7 +1195,7 @@
       <div class="meta">
         <h2>NGOD-366</h2>
         <div class="specs">
-          <i>720P</i><i>02:01:25</i><i>1.82 GB</i><i>H264+AAC</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:01:25</i><i>1.82 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -1166,12 +1230,13 @@
     </div>
 
     <!-- ================= CARD 16 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#16</div>
 
       <button class="cover" id="cover16" onclick="openPopup(16)" aria-label="Putar video keenambelas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/ngod-367-720p/ngod-367-cover.jpg" alt="Cover video keenambelas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">16 / 720P</span>
@@ -1180,7 +1245,7 @@
       <div class="meta">
         <h2>NGOD-367</h2>
         <div class="specs">
-          <i>720P</i><i>02:15:16</i><i>2.18 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:15:16</i><i>2.18 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -1220,12 +1285,13 @@
     </div>
 
     <!-- ================= CARD 17 ================= -->
-    <div class="card">
+    <div class="card" data-cat="nonjav" data-src="siska.tv">
       <div class="numtag">#17</div>
 
       <button class="cover" id="cover17" onclick="openPopup(17)" aria-label="Putar video ketujuh belas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/reina-ohara-madam-moris-720p/cover-reina-ohara-madam-moris.jpg" alt="Cover video ketujuh belas">
         <span class="cover-veil"></span>
+        <span class="catbadge nonjav" title="sumber: siska.tv">NON-JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">17 / 720P</span>
@@ -1234,7 +1300,7 @@
       <div class="meta">
         <h2>REINA OHARA MADAM MORIS</h2>
         <div class="specs">
-          <i>720P</i><i>00:44:28</i><i>0.36 GB</i><i>H264+AAC</i>
+          <i class="cat">NON-JAV</i><i>720P</i><i>00:44:28</i><i>0.36 GB</i><i>H264+AAC</i>
         </div>
       </div>
 
@@ -1270,12 +1336,13 @@
 
 
     <!-- ================= CARD 18 ================= -->
-    <div class="card">
+    <div class="card" data-cat="jav" data-src="missav">
       <div class="numtag">#18</div>
 
       <button class="cover" id="cover18" onclick="openPopup(18)" aria-label="Putar video kedelapan belas">
         <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/cover-jufe-626.jpg" alt="Cover video kedelapan belas">
         <span class="cover-veil"></span>
+        <span class="catbadge jav" title="sumber: missav">JAV</span>
         <span class="play-badge">▶</span>
         <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
         <span class="cover-ribbon">18 / 720P</span>
@@ -1284,7 +1351,7 @@
       <div class="meta">
         <h2>JUFE-626</h2>
         <div class="specs">
-          <i>720P</i><i>02:32:49</i><i>2.57 GB</i><i>H264+AAC</i><i>2 PART</i>
+          <i class="cat">JAV</i><i>720P</i><i>02:32:49</i><i>2.57 GB</i><i>H264+AAC</i><i>2 PART</i>
         </div>
       </div>
 
@@ -1638,6 +1705,66 @@
   document.addEventListener('visibilitychange', function(){
     if(document.visibilityState === 'hidden') saveAll();
   });
+})();
+</script>
+
+<!-- vault: filter kategori (JAV / NON-JAV) -->
+<script>
+(function(){
+  var cards = document.querySelectorAll('.card');
+  var btns  = document.querySelectorAll('.fbtn');
+  var statusEl = document.getElementById('status');
+  var CATS = {};
+  Array.prototype.forEach.call(cards, function(c){
+    var k = c.getAttribute('data-cat') || 'jav';
+    CATS[k] = (CATS[k] || 0) + 1;
+  });
+  window.VAULT_CATS = CATS;
+
+  function closeAllPopups(){
+    Array.prototype.forEach.call(document.querySelectorAll('.popup-wrap.open'), function(p){
+      p.classList.remove('open');
+      var v = p.querySelector('video');
+      if(v){ try{ v.pause(); }catch(e){} }
+    });
+  }
+
+  window.filterCat = function(cat){
+    if(!cat) cat = 'all';
+    closeAllPopups();
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function(c){
+      var k = c.getAttribute('data-cat') || 'jav';
+      var on = (cat === 'all' || k === cat);
+      if(on){ c.removeAttribute('hidden'); shown++; }
+      else  { c.setAttribute('hidden', ''); }
+    });
+    Array.prototype.forEach.call(btns, function(b){
+      b.classList.toggle('active', b.getAttribute('data-filter') === cat);
+    });
+    if(statusEl){
+      var LABEL = {jav:'JAV', nonjav:'NON-JAV'};
+      var extra = (cat === 'all') ? '' : ' (' + (LABEL[cat] || cat.toUpperCase()) + ')';
+      statusEl.textContent = 'filter' + extra + ' — ' + shown + '/' + cards.length + ' video tampil';
+    }
+    try{ localStorage.setItem('vault_filter', cat); }catch(e){}
+    return shown;
+  };
+
+  // shortcut keyboard 1/2/3 (abaikan saat fokus di input)
+  document.addEventListener('keydown', function(e){
+    var t = e.target && e.target.tagName;
+    if(t === 'INPUT' || t === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    if(e.key === '1') window.filterCat('all');
+    else if(e.key === '2') window.filterCat('jav');
+    else if(e.key === '3') window.filterCat('nonjav');
+  });
+
+  // pulihkan filter terakhir
+  try{
+    var f = localStorage.getItem('vault_filter');
+    if(f && f !== 'all') window.filterCat(f);
+  }catch(e){}
 })();
 </script>
 
