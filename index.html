@@ -337,6 +337,10 @@
 
 /* ==== vault: resume-watch (disuntik htmlfeat) ==== */
 .video-box{position:relative}
+/* auto-next overlay: notif pindah part */
+.autonext{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.autonext.show{opacity:1}
+.autonext i{background:var(--orange);color:var(--paper);font-style:normal;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;font-size:13px;padding:10px 16px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-align:center;max-width:88%}
 .resume-toast{
   position:absolute;left:12px;right:12px;top:12px;z-index:5;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -1432,19 +1436,86 @@
       'https://github.com/sayagantenk61-dot/video-vault/releases/download/jufe-626-720p/jufe-626-720p-part2.mp4'
     ]
   };
+  // ================= MULTI-PART ENGINE =================
+  var CURPART = {};          // n -> part yang sedang diputar
+  window.VAULT_PARTS = PARTS;
+
   window.setPart = function(n, p){
     var vid = document.getElementById('vid' + n);
     if(!vid || !PARTS[n]) return;
+    var total = PARTS[n].length;
+    if(p < 1) p = 1;
+    if(p > total) p = total;
+    CURPART[n] = p;
     vid.src = PARTS[n][p - 1];
-    vid.currentTime = 0;
     vid.setAttribute('preload', 'auto');
+    try { vid.load(); } catch(e) {}
+    try { vid.currentTime = 0; } catch(e) {}
     try { vid.play().catch(function(){}); } catch(e) {}
-    for(var i = 1; i <= PARTS[n].length; i++){
+    for(var i = 1; i <= total; i++){
       var b = document.getElementById('p' + n + '-' + i);
       if(b){ b.classList.toggle('active', i === p); }
     }
-    statusEl.textContent = '#' + n + ' — part ' + p + ' diputar';
+    var head = document.querySelector('#pop' + n + ' .popup-head .ttl');
+    if(head){
+      if(!head.getAttribute('data-base')) head.setAttribute('data-base', head.textContent);
+      head.textContent = head.getAttribute('data-base') + ' · PART ' + p + '/' + total;
+    }
+    statusEl.textContent = '#' + n + ' — part ' + p + '/' + total + ' diputar';
+    prefetchNext(n, p);
   };
+
+  // warm-up part berikutnya (DNS/TLS/redirect) biar pindah part mulus
+  var PREFETCHED = {};
+  function prefetchNext(n, p){
+    var list = PARTS[n]; if(!list) return;
+    var next = list[p]; if(!next) return;
+    var k = n + ':' + p;
+    if(PREFETCHED[k]) return;
+    PREFETCHED[k] = 1;
+    try{
+      fetch(next, {method:'GET', headers:{'Range':'bytes=0-1'}, mode:'cors', cache:'force-cache'})
+        .then(function(r){ try{ return r.arrayBuffer(); }catch(e){} })
+        .catch(function(){});
+    }catch(e){}
+  }
+
+  function flashNext(vid, txt){
+    var box = vid.closest ? vid.closest('.video-box') : null;
+    if(!box) return;
+    var el = box.querySelector('.autonext');
+    if(!el){
+      el = document.createElement('div');
+      el.className = 'autonext';
+      el.innerHTML = '<i></i>';
+      box.appendChild(el);
+    }
+    el.querySelector('i').textContent = txt;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  // AUTO-ADVANCE: part sekarang habis -> langsung part berikutnya
+  Object.keys(PARTS).forEach(function(k){
+    var n = parseInt(k, 10);
+    var v = document.getElementById('vid' + n);
+    if(!v) return;
+    v.addEventListener('ended', function(){
+      var total = PARTS[n].length;
+      var cur = CURPART[n] || 1;
+      if(cur < total){
+        var nx = cur + 1;
+        v.dataset.autoadv = '1';           // sinyal ke handler resume: jangan munculkan toast
+        flashNext(v, '▶ PART ' + cur + ' HABIS — LANJUT PART ' + nx);
+        window.setPart(n, nx);
+      }else{
+        flashNext(v, '✔ SEMUA PART SELESAI');
+        statusEl.textContent = '#' + n + ' — selesai (part ' + cur + '/' + total + ')';
+      }
+    });
+  });
+  // ====================================================
 
   // tampilkan durasi asli begitu metadata kebaca
   [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].forEach(function(n){
@@ -1461,7 +1532,12 @@
 
   // ESC = tutup semua
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closePopup(1); }
+    if(e.key !== 'Escape') return;
+    var open = document.querySelectorAll('.popup-wrap.open');
+    for(var i = 0; i < open.length; i++){
+      var m = /^pop(\d+)$/.exec(open[i].id);
+      if(m){ window.closePopup(parseInt(m[1], 10)); }
+    }
   });
 })();
 </script>
@@ -1511,6 +1587,8 @@
   }
 
   function showResume(n, v){
+    // part baru hasil auto-lanjut: jangan tampilkan toast "lanjutkan nonton"
+    if(v.dataset && v.dataset.autoadv === '1'){ v.dataset.autoadv = ''; return; }
     var t = load(n, v);
     if(t < 5) return;                       // terlalu awal, tak perlu diingatkan
     var dur = v.duration || 0;
