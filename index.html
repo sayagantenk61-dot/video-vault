@@ -408,23 +408,23 @@
 
   <header class="masthead">
     <h1>STREAMING VIDEO <span>ANU</span></h1>
-    <div class="sub">// 17 JAV · 2 NON-JAV · 19 ASSETS · EMBEDDED FROM GITHUB</div>
+    <div class="sub">// 17 JAV · 3 NON-JAV · 20 ASSETS · EMBEDDED FROM GITHUB</div>
   </header>
 
   <div class="counterbar">
-    <div class="chip">assets<b>19</b></div>
+    <div class="chip">assets<b>20</b></div>
     <div class="chip">resolusi<b>720P</b></div>
     <div class="chip">codec<b>H264+AAC</b></div>
-    <div class="chip">total<b>42.07 GB</b></div>
+    <div class="chip">total<b>42.39 GB</b></div>
     <div class="chip chip-jav">jav<b>17</b></div>
-    <div class="chip chip-nonjav">non-jav<b>2</b></div>
+    <div class="chip chip-nonjav">non-jav<b>3</b></div>
   </div>
 
   <div class="filterbar" id="filterbar">
     <span class="flabel">FILTER</span>
-    <button type="button" class="fbtn active" data-filter="all" onclick="filterCat('all')">SEMUA<b>19</b></button>
+    <button type="button" class="fbtn active" data-filter="all" onclick="filterCat('all')">SEMUA<b>20</b></button>
     <button type="button" class="fbtn" data-filter="jav" onclick="filterCat('jav')">JAV<b>17</b></button>
-    <button type="button" class="fbtn" data-filter="nonjav" onclick="filterCat('nonjav')">NON-JAV<b>2</b></button>
+    <button type="button" class="fbtn" data-filter="nonjav" onclick="filterCat('nonjav')">NON-JAV<b>3</b></button>
   </div>
 
   <div class="grid">
@@ -1442,6 +1442,61 @@
 
     
 
+<!-- ================= CARD 20 ================= -->
+    <div class="card" data-cat="nonjav" data-src="siska.tv">
+      <div class="numtag">#20</div>
+
+      <button class="cover" id="cover20" onclick="openPopup(20)" aria-label="Putar video kedua puluh">
+        <img src="https://github.com/sayagantenk61-dot/video-vault/releases/download/scarlett-alexis-timestop-studio-720p/cover-scarlett-alexis-timestop-studio.jpg" alt="Cover video kedua puluh">
+        <span class="cover-veil"></span>
+        <span class="catbadge nonjav" title="sumber: siska.tv">NON-JAV</span>
+        <span class="play-badge">▶</span>
+        <span class="cover-tag">▶ KLIK UNTUK PUTAR</span>
+        <span class="cover-ribbon">20 / 720P</span>
+      </button>
+
+      <div class="meta">
+        <h2>SCARLETT ALEXIS TIME STOP</h2>
+        <div class="specs">
+          <i class="cat">NON-JAV</i><i>720P</i><i>00:29:46</i><i>0.32 GB</i><i>H264+AAC</i>
+        </div>
+      </div>
+
+      <div class="popup-wrap" id="pop20">
+        <div class="popup-inner">
+          <div class="popup">
+            <div class="popup-head">
+              <span class="ttl">▶ NOW PLAYING — SCARLETT ALEXIS TIME STOP (720P)</span>
+              <button class="closebtn" onclick="closePopup(20)">✕ TUTUP</button>
+            </div>
+            <div class="video-box">
+              <video id="vid20" preload="none" controls playsinline
+                src="https://github.com/sayagantenk61-dot/video-vault/releases/download/scarlett-alexis-timestop-studio-720p/scarlett-alexis-timestop-studio_720p.mp4"></video>
+            </div>
+            <div class="popup-foot">
+              <div class="skip-row">
+                <span class="skip-label back">◀ MUNDUR</span>
+                <button class="seek" onclick="skipTo(20,-600)">-10:00</button>
+                <button class="seek" onclick="skipTo(20,-60)">-1:00</button>
+                <button class="seek" onclick="skipTo(20,-10)">-0:10</button>
+              </div>
+              <div class="skip-row">
+                <span class="skip-label fwd">MAJU ▶</span>
+                <button class="seek" onclick="skipTo(20,10)">+0:10</button>
+                <button class="seek" onclick="skipTo(20,60)">+1:00</button>
+                <button class="seek" onclick="skipTo(20,600)">+10:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    
+
+
+
   </div>
 
   <div id="status">siap — klik cover untuk membuka popup</div>
@@ -1638,7 +1693,7 @@
   // ====================================================
 
   // tampilkan durasi asli begitu metadata kebaca
-  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].forEach(function(n){
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].forEach(function(n){
     var v = document.getElementById('vid' + n);
     if(!v) return;
     v.addEventListener('loadedmetadata', function(){
